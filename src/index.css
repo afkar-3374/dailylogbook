@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 6%;
+    --foreground: 210 20% 90%;
+
+    --card: 220 25% 10%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 187 80% 42%;
+    --primary-foreground: 220 30% 6%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 187 80% 42%;
+    --accent-foreground: 220 30% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 187 80% 42%;
+
+    --radius: 1rem;
+
+    --glass-bg: 220 25% 10%;
+    --glass-border: 0 0% 100%;
+    --glass-glow: 187 80% 42%;
+    --glass-blur: 20px;
+    --glass-border-opacity: 0.08;
+
+    --gradient-radial-1: radial-gradient(ellipse at 20% 50%, hsla(187, 80%, 42%, 0.08) 0%, transparent 50%);
+    --gradient-radial-2: radial-gradient(ellipse at 80% 20%, hsla(250, 60%, 50%, 0.06) 0%, transparent 50%);
+    --gradient-radial-3: radial-gradient(ellipse at 50% 100%, hsla(187, 80%, 42%, 0.04) 0%, transparent 40%);
+
+    --success: 160 60% 45%;
+    --success-foreground: 160 60% 95%;
+
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 187 80% 42%;
+    --sidebar-primary-foreground: 220 30% 6%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 187 80% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, .font-mono {
+    font-family: ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+  }
+
+  /* Mobile-native scrollbar */
+  ::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+
+  /* Native-feel input styling */
+  input, textarea, select {
+    font-size: 16px !important; /* Prevent iOS zoom */
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: hsl(var(--glass-bg) / 0.7);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
+  }
+
+  .glass-panel-interactive {
+    background: hsl(var(--glass-bg) / 0.7);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-panel-interactive:active {
+    transform: scale(0.97);
+    background: hsl(var(--glass-bg) / 0.9);
+    border-color: hsl(var(--glass-glow) / 0.3);
+    box-shadow: 0 0 30px hsl(var(--glass-glow) / 0.1), inset 0 1px 0 hsl(var(--glass-border) / 0.1);
+  }
+
+  @media (hover: hover) {
+    .glass-panel-interactive:hover {
+      background: hsl(var(--glass-bg) / 0.85);
+      border-color: hsl(var(--glass-glow) / 0.25);
+      box-shadow: 0 0 30px hsl(var(--glass-glow) / 0.1);
+    }
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glass-glow) / 0.5);
+  }
+
+  .bg-deep-space {
+    background-color: hsl(var(--background));
+    background-image: var(--gradient-radial-1), var(--gradient-radial-2), var(--gradient-radial-3);
+    min-height: 100dvh;
+  }
+
+  .transmission-overlay {
+    background: hsl(var(--background) / 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Safe area for notched phones */
+  .safe-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  .safe-bottom {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
